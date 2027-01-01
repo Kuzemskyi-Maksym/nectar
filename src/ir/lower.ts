@@ -44,6 +44,8 @@ class Lowering {
     });
     const spread = this.bounds.of(objective);
     const width = spread.hi - spread.lo;
+    let bigM = Number.isFinite(width) ? 1000 : FALLBACK_BIG_M;
+    while (Number.isFinite(width) && bigM <= width) bigM *= 10;
     return {
       name: program.name,
       decisions: this.decisions,
@@ -54,7 +56,7 @@ class Lowering {
       soft,
       objective,
       sense,
-      bigM: Number.isFinite(width) ? Math.max(1000, 10 ** (String(Math.ceil(width)).length)) : FALLBACK_BIG_M,
+      bigM,
       solver: program.solver,
     };
   }

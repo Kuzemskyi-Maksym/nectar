@@ -4,7 +4,7 @@
 
 ![The playground: a typo is explained and fixed, then the program is solved](docs/screenshots/playground.gif)
 
-[Open the playground](https://nectar-coral.vercel.app) · [Tutorial](docs/tutorial.md) · [Language specification](docs/language-spec.md) · [Design rationale](docs/design-rationale.md)
+[Open the playground](https://nectar-coral.vercel.app) · [Video (3:33)](docs/video/nectar-demo.mp4) · [Tutorial](docs/tutorial.md) · [Language specification](docs/language-spec.md) · [Design rationale](docs/design-rationale.md)
 
 ## Why a language for this?
 
@@ -72,7 +72,7 @@ flowchart LR
 
 | Stage | Where |
 |---|---|
-| Lexer, hand-written parser, formatter | [src/lang/lexer.ts](src/lang/lexer.ts), [parser.ts](src/lang/parser.ts), [printer.ts](src/lang/printer.ts) |
+| Lexer, recursive-descent parser, formatter | [src/lang/lexer.ts](src/lang/lexer.ts), [parser.ts](src/lang/parser.ts), [printer.ts](src/lang/printer.ts) |
 | Names, types, diagnostics | [src/lang/checker.ts](src/lang/checker.ts), [diagnostics.ts](src/lang/diagnostics.ts) |
 | Intermediate form, interval analysis | [src/ir](src/ir) |
 | Bee colony, brute force | [src/solve/abc.ts](src/solve/abc.ts), [brute.ts](src/solve/brute.ts) |

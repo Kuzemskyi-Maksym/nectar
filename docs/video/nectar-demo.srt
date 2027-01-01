@@ -1,0 +1,219 @@
+1
+00:00:00,000 --> 00:00:02,064
+You have seven exams to schedule.
+
+2
+00:00:02,064 --> 00:00:07,317
+Some of them share students, rooms are limited, and nobody wants two exams in a row.
+
+3
+00:00:08,027 --> 00:00:11,428
+You can tell a good timetable from a bad one right away.
+
+4
+00:00:11,428 --> 00:00:14,889
+But to find one, you would have to learn about encodings,
+
+5
+00:00:14,889 --> 00:00:18,715
+penalty functions and metaheuristics. You never asked for that.
+
+6
+00:00:19,424 --> 00:00:22,642
+Nectar is a small language for exactly this moment.
+
+7
+00:00:22,642 --> 00:00:26,933
+You describe the problem, and a colony of artificial bees solves it.
+
+8
+00:00:27,637 --> 00:00:29,769
+A program first says what there is.
+
+9
+00:00:29,769 --> 00:00:33,120
+Here we have a set of exams, and a range of time slots.
+
+10
+00:00:33,826 --> 00:00:37,389
+Data holds the facts. These pairs of exams share students.
+
+11
+00:00:38,097 --> 00:00:41,276
+Decide is the question: every exam gets a slot.
+
+12
+00:00:41,977 --> 00:00:47,076
+Hard is a rule that must hold: two exams in conflict never get the same slot.
+
+13
+00:00:47,076 --> 00:00:51,513
+Soft is a wish with a weight: leave a gap between them, if you can.
+
+14
+00:00:52,218 --> 00:00:56,445
+And minimize says what better means: finish early, and break few wishes.
+
+15
+00:00:56,445 --> 00:00:59,087
+There is not a word here about how to search.
+
+16
+00:00:59,798 --> 00:01:03,274
+This is the playground. Everything runs in your browser.
+
+17
+00:01:03,274 --> 00:01:06,689
+Let me add one more rule: history comes before physics.
+
+18
+00:01:07,391 --> 00:01:10,291
+I misspelled physics, and the compiler noticed.
+
+19
+00:01:10,291 --> 00:01:14,362
+It shows the line, the exact place, and where the set was defined.
+
+20
+00:01:14,362 --> 00:01:16,522
+Then it asks: did you mean Physics?
+
+21
+00:01:17,232 --> 00:01:20,436
+It can do that because every set is a type of its own.
+
+22
+00:01:20,436 --> 00:01:22,928
+An exam can never be confused with a room.
+
+23
+00:01:23,637 --> 00:01:28,842
+The suggestion is also a quick fix. I accept it, and the program is valid again.
+
+24
+00:01:29,552 --> 00:01:34,736
+Now, run. All hard rules hold, and here is the schedule, with one box for each slot.
+
+25
+00:01:35,448 --> 00:01:39,378
+The chart below shows the best result so far, cycle by cycle.
+
+26
+00:01:39,378 --> 00:01:41,569
+The bees improve quickly at first.
+
+27
+00:01:41,569 --> 00:01:45,112
+After that, they keep looking, and find nothing better.
+
+28
+00:01:45,820 --> 00:01:47,740
+Notice the wording: best found.
+
+29
+00:01:47,740 --> 00:01:52,510
+Bees are good at searching, but they cannot prove that nothing better exists.
+
+30
+00:01:52,510 --> 00:01:55,484
+This problem is small, so I can ask for a proof.
+
+31
+00:01:56,186 --> 00:01:58,441
+Brute force tries every candidate.
+
+32
+00:01:58,441 --> 00:02:02,885
+The objective is the same, and now the result says: proven optimal.
+
+33
+00:02:03,590 --> 00:02:06,543
+The same language fits other kinds of problems.
+
+34
+00:02:06,543 --> 00:02:11,633
+Here the decision is a permutation: a round trip through twenty Ukrainian cities.
+
+35
+00:02:12,342 --> 00:02:15,357
+There are more than two quintillion possible orders.
+
+36
+00:02:15,357 --> 00:02:19,937
+The bees try about eighty thousand of them, and the playground draws the route.
+
+37
+00:02:20,638 --> 00:02:24,075
+And here, ten students move into four dormitory rooms.
+
+38
+00:02:24,075 --> 00:02:27,385
+Beds are limited, some people must not share a room,
+
+39
+00:02:27,385 --> 00:02:32,350
+and friends want to stay together. The result tells you what every wish costs.
+
+40
+00:02:33,060 --> 00:02:36,808
+Under the hood there is a complete compiler in TypeScript,
+
+41
+00:02:36,808 --> 00:02:40,814
+without a parser generator: a lexer, a parser, a type checker,
+
+42
+00:02:40,814 --> 00:02:44,239
+and a small intermediate form that all solvers share.
+
+43
+00:02:44,950 --> 00:02:48,230
+The solver follows the Artificial Bee Colony,
+
+44
+00:02:48,230 --> 00:02:52,602
+published by Karaboga in 2005, adapted to discrete problems.
+
+45
+00:02:52,602 --> 00:02:55,590
+Brute force is the referee: in the tests,
+
+46
+00:02:55,590 --> 00:02:59,307
+the bees have to match it on fifty random problems.
+
+47
+00:03:00,022 --> 00:03:03,167
+On the five examples, with twenty different seeds each,
+
+48
+00:03:03,167 --> 00:03:06,998
+they found the true optimum in ninety-nine runs out of one hundred.
+
+49
+00:03:07,702 --> 00:03:09,989
+And when you outgrow the playground,
+
+50
+00:03:09,989 --> 00:03:13,356
+Nectar writes Python: one file, without dependencies.
+
+51
+00:03:13,356 --> 00:03:16,342
+From the same seed, it finds the same solution.
+
+52
+00:03:17,046 --> 00:03:19,953
+Nectar does not replace an industrial solver.
+
+53
+00:03:19,953 --> 00:03:24,991
+Very large or very tight problems still need one. It is a friendly first step.
+
+54
+00:03:24,991 --> 00:03:29,576
+Try the playground, read the documentation, and bring your own problem.
+
+55
+00:03:29,576 --> 00:03:31,062
+Thank you for watching.
