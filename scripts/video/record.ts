@@ -84,7 +84,7 @@ async function spotlight(...pieces: string[]): Promise<void> {
   await page.evaluate((wanted) => {
     document.getElementById("spot")?.remove();
     if (wanted.length === 0) return;
-    const rows = [...document.querySelectorAll(".view-line")].filter((l) => wanted.some((w) => (l.textContent ?? "").replaceAll("\u00a0", " ").includes(w))).map((l) => l.getBoundingClientRect());
+    const rows = [...document.querySelectorAll(".view-line")].filter((l) => wanted.some((w) => l.textContent.replaceAll("\u00a0", " ").includes(w))).map((l) => l.getBoundingClientRect());
     const top = Math.min(...rows.map((r) => r.top)) - 4;
     const bottom = Math.max(...rows.map((r) => r.bottom)) + 4;
     const host = document.querySelector(".editor")?.getBoundingClientRect();
@@ -95,7 +95,9 @@ async function spotlight(...pieces: string[]): Promise<void> {
   }, pieces);
 }
 
-const slide = (id: string) => async (): Promise<void> => void (await page.goto(`${pathToFileURL(resolve("scripts/video/slides.html")).href}#${id}`));
+const slide = (id: string) => async (): Promise<void> => {
+  await page.goto(`${pathToFileURL(resolve("scripts/video/slides.html")).href}#${id}`);
+};
 const site = async (): Promise<void> => {
   await page.goto(`${SITE}/?present`);
   await page.getByRole("heading", { name: "No problems" }).waitFor();
@@ -108,7 +110,7 @@ const shot = (name: string): Promise<Buffer> => page.screenshot({ path: `docs/sc
 
 const actions: Record<string, () => Promise<void>> = {
   title: slide("title"),
-  pain: async () => undefined,
+  pain: () => Promise.resolve(),
   pitch: slide("pitch"),
   sets: async () => {
     await site();
@@ -143,7 +145,7 @@ const actions: Record<string, () => Promise<void>> = {
     await page.mouse.move((box?.x ?? 0) + 330, (box?.y ?? 0) + 130, { steps: 30 });
     await shot("error");
   },
-  types: async () => undefined,
+  types: () => Promise.resolve(),
   fix: async () => {
     await wait(0.8);
     await page.keyboard.press("Control+.");
