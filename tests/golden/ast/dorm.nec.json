@@ -1,0 +1,978 @@
+{
+ "statements": [
+  {
+   "kind": "problem",
+   "name": {
+    "text": "Dormitory"
+   }
+  },
+  {
+   "kind": "set",
+   "name": {
+    "text": "Students"
+   },
+   "value": {
+    "kind": "labels",
+    "items": [
+     {
+      "kind": "string",
+      "value": "Anna"
+     },
+     {
+      "kind": "string",
+      "value": "Bohdan"
+     },
+     {
+      "kind": "string",
+      "value": "Daryna"
+     },
+     {
+      "kind": "string",
+      "value": "Ivan"
+     },
+     {
+      "kind": "string",
+      "value": "Kateryna"
+     },
+     {
+      "kind": "string",
+      "value": "Marko"
+     },
+     {
+      "kind": "string",
+      "value": "Olena"
+     },
+     {
+      "kind": "string",
+      "value": "Petro"
+     },
+     {
+      "kind": "string",
+      "value": "Sofiia"
+     },
+     {
+      "kind": "string",
+      "value": "Taras"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "set",
+   "name": {
+    "text": "Rooms"
+   },
+   "value": {
+    "kind": "labels",
+    "items": [
+     {
+      "kind": "string",
+      "value": "101"
+     },
+     {
+      "kind": "string",
+      "value": "102"
+     },
+     {
+      "kind": "string",
+      "value": "201"
+     },
+     {
+      "kind": "string",
+      "value": "202"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "data",
+   "name": {
+    "text": "beds"
+   },
+   "type": {
+    "kind": "map",
+    "from": [
+     {
+      "kind": "named",
+      "name": "Rooms"
+     }
+    ],
+    "to": {
+     "kind": "named",
+     "name": "number"
+    }
+   },
+   "value": {
+    "kind": "map",
+    "entries": [
+     {
+      "key": {
+       "kind": "expr",
+       "expr": {
+        "kind": "string",
+        "value": "101"
+       }
+      },
+      "value": {
+       "kind": "expr",
+       "expr": {
+        "kind": "number",
+        "value": 3,
+        "raw": "3"
+       }
+      }
+     },
+     {
+      "key": {
+       "kind": "expr",
+       "expr": {
+        "kind": "string",
+        "value": "102"
+       }
+      },
+      "value": {
+       "kind": "expr",
+       "expr": {
+        "kind": "number",
+        "value": 2,
+        "raw": "2"
+       }
+      }
+     },
+     {
+      "key": {
+       "kind": "expr",
+       "expr": {
+        "kind": "string",
+        "value": "201"
+       }
+      },
+      "value": {
+       "kind": "expr",
+       "expr": {
+        "kind": "number",
+        "value": 3,
+        "raw": "3"
+       }
+      }
+     },
+     {
+      "key": {
+       "kind": "expr",
+       "expr": {
+        "kind": "string",
+        "value": "202"
+       }
+      },
+      "value": {
+       "kind": "expr",
+       "expr": {
+        "kind": "number",
+        "value": 2,
+        "raw": "2"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "kind": "data",
+   "name": {
+    "text": "floor_no"
+   },
+   "type": {
+    "kind": "map",
+    "from": [
+     {
+      "kind": "named",
+      "name": "Rooms"
+     }
+    ],
+    "to": {
+     "kind": "named",
+     "name": "number"
+    }
+   },
+   "value": {
+    "kind": "map",
+    "entries": [
+     {
+      "key": {
+       "kind": "expr",
+       "expr": {
+        "kind": "string",
+        "value": "101"
+       }
+      },
+      "value": {
+       "kind": "expr",
+       "expr": {
+        "kind": "number",
+        "value": 1,
+        "raw": "1"
+       }
+      }
+     },
+     {
+      "key": {
+       "kind": "expr",
+       "expr": {
+        "kind": "string",
+        "value": "102"
+       }
+      },
+      "value": {
+       "kind": "expr",
+       "expr": {
+        "kind": "number",
+        "value": 1,
+        "raw": "1"
+       }
+      }
+     },
+     {
+      "key": {
+       "kind": "expr",
+       "expr": {
+        "kind": "string",
+        "value": "201"
+       }
+      },
+      "value": {
+       "kind": "expr",
+       "expr": {
+        "kind": "number",
+        "value": 2,
+        "raw": "2"
+       }
+      }
+     },
+     {
+      "key": {
+       "kind": "expr",
+       "expr": {
+        "kind": "string",
+        "value": "202"
+       }
+      },
+      "value": {
+       "kind": "expr",
+       "expr": {
+        "kind": "number",
+        "value": 2,
+        "raw": "2"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "kind": "data",
+   "name": {
+    "text": "early_bird"
+   },
+   "type": {
+    "kind": "map",
+    "from": [
+     {
+      "kind": "named",
+      "name": "Students"
+     }
+    ],
+    "to": {
+     "kind": "named",
+     "name": "bool"
+    }
+   },
+   "value": {
+    "kind": "map",
+    "entries": [
+     {
+      "key": {
+       "kind": "expr",
+       "expr": {
+        "kind": "string",
+        "value": "Anna"
+       }
+      },
+      "value": {
+       "kind": "expr",
+       "expr": {
+        "kind": "bool",
+        "value": true
+       }
+      }
+     },
+     {
+      "key": {
+       "kind": "expr",
+       "expr": {
+        "kind": "string",
+        "value": "Daryna"
+       }
+      },
+      "value": {
+       "kind": "expr",
+       "expr": {
+        "kind": "bool",
+        "value": true
+       }
+      }
+     },
+     {
+      "key": {
+       "kind": "expr",
+       "expr": {
+        "kind": "string",
+        "value": "Marko"
+       }
+      },
+      "value": {
+       "kind": "expr",
+       "expr": {
+        "kind": "bool",
+        "value": true
+       }
+      }
+     },
+     {
+      "key": {
+       "kind": "expr",
+       "expr": {
+        "kind": "string",
+        "value": "Petro"
+       }
+      },
+      "value": {
+       "kind": "expr",
+       "expr": {
+        "kind": "bool",
+        "value": true
+       }
+      }
+     }
+    ],
+    "fallback": {
+     "kind": "expr",
+     "expr": {
+      "kind": "bool",
+      "value": false
+     }
+    }
+   }
+  },
+  {
+   "kind": "data",
+   "name": {
+    "text": "friends"
+   },
+   "type": {
+    "kind": "rows",
+    "form": "pairs",
+    "items": [
+     {
+      "kind": "named",
+      "name": "Students"
+     }
+    ]
+   },
+   "value": {
+    "kind": "list",
+    "items": [
+     {
+      "kind": "tuple",
+      "items": [
+       {
+        "kind": "expr",
+        "expr": {
+         "kind": "string",
+         "value": "Anna"
+        }
+       },
+       {
+        "kind": "expr",
+        "expr": {
+         "kind": "string",
+         "value": "Daryna"
+        }
+       }
+      ]
+     },
+     {
+      "kind": "tuple",
+      "items": [
+       {
+        "kind": "expr",
+        "expr": {
+         "kind": "string",
+         "value": "Ivan"
+        }
+       },
+       {
+        "kind": "expr",
+        "expr": {
+         "kind": "string",
+         "value": "Taras"
+        }
+       }
+      ]
+     },
+     {
+      "kind": "tuple",
+      "items": [
+       {
+        "kind": "expr",
+        "expr": {
+         "kind": "string",
+         "value": "Olena"
+        }
+       },
+       {
+        "kind": "expr",
+        "expr": {
+         "kind": "string",
+         "value": "Sofiia"
+        }
+       }
+      ]
+     },
+     {
+      "kind": "tuple",
+      "items": [
+       {
+        "kind": "expr",
+        "expr": {
+         "kind": "string",
+         "value": "Kateryna"
+        }
+       },
+       {
+        "kind": "expr",
+        "expr": {
+         "kind": "string",
+         "value": "Sofiia"
+        }
+       }
+      ]
+     },
+     {
+      "kind": "tuple",
+      "items": [
+       {
+        "kind": "expr",
+        "expr": {
+         "kind": "string",
+         "value": "Bohdan"
+        }
+       },
+       {
+        "kind": "expr",
+        "expr": {
+         "kind": "string",
+         "value": "Marko"
+        }
+       }
+      ]
+     },
+     {
+      "kind": "tuple",
+      "items": [
+       {
+        "kind": "expr",
+        "expr": {
+         "kind": "string",
+         "value": "Petro"
+        }
+       },
+       {
+        "kind": "expr",
+        "expr": {
+         "kind": "string",
+         "value": "Ivan"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "kind": "data",
+   "name": {
+    "text": "avoid"
+   },
+   "type": {
+    "kind": "rows",
+    "form": "pairs",
+    "items": [
+     {
+      "kind": "named",
+      "name": "Students"
+     }
+    ]
+   },
+   "value": {
+    "kind": "list",
+    "items": [
+     {
+      "kind": "tuple",
+      "items": [
+       {
+        "kind": "expr",
+        "expr": {
+         "kind": "string",
+         "value": "Bohdan"
+        }
+       },
+       {
+        "kind": "expr",
+        "expr": {
+         "kind": "string",
+         "value": "Ivan"
+        }
+       }
+      ]
+     },
+     {
+      "kind": "tuple",
+      "items": [
+       {
+        "kind": "expr",
+        "expr": {
+         "kind": "string",
+         "value": "Kateryna"
+        }
+       },
+       {
+        "kind": "expr",
+        "expr": {
+         "kind": "string",
+         "value": "Petro"
+        }
+       }
+      ]
+     },
+     {
+      "kind": "tuple",
+      "items": [
+       {
+        "kind": "expr",
+        "expr": {
+         "kind": "string",
+         "value": "Anna"
+        }
+       },
+       {
+        "kind": "expr",
+        "expr": {
+         "kind": "string",
+         "value": "Olena"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "kind": "decide",
+   "name": {
+    "text": "room"
+   },
+   "shape": {
+    "kind": "map",
+    "from": [
+     {
+      "text": "Students"
+     }
+    ],
+    "distinct": false,
+    "to": {
+     "text": "Rooms"
+    }
+   }
+  },
+  {
+   "kind": "hard",
+   "name": {
+    "text": "capacity"
+   },
+   "expr": {
+    "kind": "aggregate",
+    "op": "all",
+    "binders": [
+     {
+      "names": [
+       {
+        "text": "r"
+       }
+      ],
+      "tuple": false,
+      "source": {
+       "kind": "name",
+       "name": "Rooms"
+      }
+     }
+    ],
+    "body": {
+     "kind": "binary",
+     "op": "<=",
+     "left": {
+      "kind": "aggregate",
+      "op": "count",
+      "binders": [
+       {
+        "names": [
+         {
+          "text": "s"
+         }
+        ],
+        "tuple": false,
+        "source": {
+         "kind": "name",
+         "name": "Students"
+        }
+       }
+      ],
+      "where": {
+       "kind": "binary",
+       "op": "==",
+       "left": {
+        "kind": "index",
+        "target": {
+         "kind": "name",
+         "name": "room"
+        },
+        "args": [
+         {
+          "kind": "name",
+          "name": "s"
+         }
+        ]
+       },
+       "right": {
+        "kind": "name",
+        "name": "r"
+       }
+      }
+     },
+     "right": {
+      "kind": "index",
+      "target": {
+       "kind": "name",
+       "name": "beds"
+      },
+      "args": [
+       {
+        "kind": "name",
+        "name": "r"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "kind": "hard",
+   "name": {
+    "text": "apart"
+   },
+   "expr": {
+    "kind": "aggregate",
+    "op": "all",
+    "binders": [
+     {
+      "names": [
+       {
+        "text": "a"
+       },
+       {
+        "text": "b"
+       }
+      ],
+      "tuple": true,
+      "source": {
+       "kind": "name",
+       "name": "avoid"
+      }
+     }
+    ],
+    "body": {
+     "kind": "binary",
+     "op": "!=",
+     "left": {
+      "kind": "index",
+      "target": {
+       "kind": "name",
+       "name": "room"
+      },
+      "args": [
+       {
+        "kind": "name",
+        "name": "a"
+       }
+      ]
+     },
+     "right": {
+      "kind": "index",
+      "target": {
+       "kind": "name",
+       "name": "room"
+      },
+      "args": [
+       {
+        "kind": "name",
+        "name": "b"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "kind": "hard",
+   "expr": {
+    "kind": "binary",
+    "op": "==",
+    "left": {
+     "kind": "index",
+     "target": {
+      "kind": "name",
+      "name": "floor_no"
+     },
+     "args": [
+      {
+       "kind": "index",
+       "target": {
+        "kind": "name",
+        "name": "room"
+       },
+       "args": [
+        {
+         "kind": "string",
+         "value": "Taras"
+        }
+       ]
+      }
+     ]
+    },
+    "right": {
+     "kind": "number",
+     "value": 1,
+     "raw": "1"
+    }
+   }
+  },
+  {
+   "kind": "soft",
+   "name": {
+    "text": "together"
+   },
+   "weight": {
+    "kind": "number",
+    "value": 3,
+    "raw": "3"
+   },
+   "expr": {
+    "kind": "aggregate",
+    "op": "all",
+    "binders": [
+     {
+      "names": [
+       {
+        "text": "a"
+       },
+       {
+        "text": "b"
+       }
+      ],
+      "tuple": true,
+      "source": {
+       "kind": "name",
+       "name": "friends"
+      }
+     }
+    ],
+    "body": {
+     "kind": "binary",
+     "op": "==",
+     "left": {
+      "kind": "index",
+      "target": {
+       "kind": "name",
+       "name": "room"
+      },
+      "args": [
+       {
+        "kind": "name",
+        "name": "a"
+       }
+      ]
+     },
+     "right": {
+      "kind": "index",
+      "target": {
+       "kind": "name",
+       "name": "room"
+      },
+      "args": [
+       {
+        "kind": "name",
+        "name": "b"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "kind": "soft",
+   "name": {
+    "text": "sleep"
+   },
+   "weight": {
+    "kind": "number",
+    "value": 2,
+    "raw": "2"
+   },
+   "expr": {
+    "kind": "aggregate",
+    "op": "all",
+    "binders": [
+     {
+      "names": [
+       {
+        "text": "a"
+       },
+       {
+        "text": "b"
+       }
+      ],
+      "tuple": true,
+      "source": {
+       "kind": "call",
+       "callee": {
+        "text": "pairs"
+       },
+       "args": [
+        {
+         "kind": "name",
+         "name": "Students"
+        }
+       ]
+      }
+     }
+    ],
+    "where": {
+     "kind": "binary",
+     "op": "!=",
+     "left": {
+      "kind": "index",
+      "target": {
+       "kind": "name",
+       "name": "early_bird"
+      },
+      "args": [
+       {
+        "kind": "name",
+        "name": "a"
+       }
+      ]
+     },
+     "right": {
+      "kind": "index",
+      "target": {
+       "kind": "name",
+       "name": "early_bird"
+      },
+      "args": [
+       {
+        "kind": "name",
+        "name": "b"
+       }
+      ]
+     }
+    },
+    "body": {
+     "kind": "binary",
+     "op": "!=",
+     "left": {
+      "kind": "index",
+      "target": {
+       "kind": "name",
+       "name": "room"
+      },
+      "args": [
+       {
+        "kind": "name",
+        "name": "a"
+       }
+      ]
+     },
+     "right": {
+      "kind": "index",
+      "target": {
+       "kind": "name",
+       "name": "room"
+      },
+      "args": [
+       {
+        "kind": "name",
+        "name": "b"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "kind": "show",
+   "target": {
+    "text": "room"
+   },
+   "view": {
+    "text": "groups"
+   }
+  },
+  {
+   "kind": "solve",
+   "backend": {
+    "text": "bees"
+   },
+   "args": [
+    {
+     "name": {
+      "text": "colony"
+     },
+     "value": {
+      "kind": "number",
+      "value": 40,
+      "raw": "40"
+     }
+    },
+    {
+     "name": {
+      "text": "cycles"
+     },
+     "value": {
+      "kind": "number",
+      "value": 800,
+      "raw": "800"
+     }
+    },
+    {
+     "name": {
+      "text": "seed"
+     },
+     "value": {
+      "kind": "number",
+      "value": 11,
+      "raw": "11"
+     }
+    }
+   ]
+  }
+ ]
+}

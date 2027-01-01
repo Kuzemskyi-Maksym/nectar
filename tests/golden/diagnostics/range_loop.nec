@@ -1,0 +1,3 @@
+set Days = 1..5
+decide load: Days -> Days
+hard all d in Days: load[d] != load[d + 1]

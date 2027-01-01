@@ -1,0 +1,5 @@
+set Items = ["tent", "stove", "rope", "axe", "map"]
+data weight: Items -> number = {"tent": 5, "tent": 6}
+data price: Items -> number = {"tent": 5}
+decide take: Items -> bool
+maximize sum(price)

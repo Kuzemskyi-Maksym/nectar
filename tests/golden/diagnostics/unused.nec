@@ -1,0 +1,6 @@
+set Exams = ["Math", "Physics", "English"]
+set Slots = 1..4
+decide slot: Exams -> Slots
+data fee: Exams -> number = {"Math": 1, "Physics": 2, "English": 3}
+hard all e in Exams: slot["Math"] != 3
+hard 1 < 2

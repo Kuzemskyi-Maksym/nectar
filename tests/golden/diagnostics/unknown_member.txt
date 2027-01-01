@@ -1,0 +1,9 @@
+error[N204]: "Phisics" is not a member of `Exams`
+ --> unknown_member.nec:4:27
+  |
+4 | hard slot["Math"] != slot["Phisics"]
+  |                           ^^^^^^^^^
+1 | set Exams = ["Math", "Physics", "English"]
+  |     ----- the set is defined here
+  |
+  = help: did you mean "Physics"?

@@ -1,0 +1,863 @@
+{
+ "statements": [
+  {
+   "kind": "problem",
+   "name": {
+    "text": "RoundTrip"
+   }
+  },
+  {
+   "kind": "set",
+   "name": {
+    "text": "Cities"
+   },
+   "value": {
+    "kind": "labels",
+    "items": [
+     {
+      "kind": "string",
+      "value": "Kyiv"
+     },
+     {
+      "kind": "string",
+      "value": "Lviv"
+     },
+     {
+      "kind": "string",
+      "value": "Odesa"
+     },
+     {
+      "kind": "string",
+      "value": "Kharkiv"
+     },
+     {
+      "kind": "string",
+      "value": "Dnipro"
+     },
+     {
+      "kind": "string",
+      "value": "Zaporizhzhia"
+     },
+     {
+      "kind": "string",
+      "value": "Vinnytsia"
+     },
+     {
+      "kind": "string",
+      "value": "Poltava"
+     },
+     {
+      "kind": "string",
+      "value": "Chernihiv"
+     },
+     {
+      "kind": "string",
+      "value": "Cherkasy"
+     },
+     {
+      "kind": "string",
+      "value": "Zhytomyr"
+     },
+     {
+      "kind": "string",
+      "value": "Sumy"
+     },
+     {
+      "kind": "string",
+      "value": "Rivne"
+     },
+     {
+      "kind": "string",
+      "value": "Ternopil"
+     },
+     {
+      "kind": "string",
+      "value": "Ivano-Frankivsk"
+     },
+     {
+      "kind": "string",
+      "value": "Lutsk"
+     },
+     {
+      "kind": "string",
+      "value": "Uzhhorod"
+     },
+     {
+      "kind": "string",
+      "value": "Chernivtsi"
+     },
+     {
+      "kind": "string",
+      "value": "Khmelnytskyi"
+     },
+     {
+      "kind": "string",
+      "value": "Mykolaiv"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "data",
+   "name": {
+    "text": "at"
+   },
+   "type": {
+    "kind": "map",
+    "from": [
+     {
+      "kind": "named",
+      "name": "Cities"
+     }
+    ],
+    "to": {
+     "kind": "tuple",
+     "items": [
+      {
+       "kind": "named",
+       "name": "number"
+      },
+      {
+       "kind": "named",
+       "name": "number"
+      }
+     ]
+    }
+   },
+   "value": {
+    "kind": "map",
+    "entries": [
+     {
+      "key": {
+       "kind": "expr",
+       "expr": {
+        "kind": "string",
+        "value": "Kyiv"
+       }
+      },
+      "value": {
+       "kind": "tuple",
+       "items": [
+        {
+         "kind": "expr",
+         "expr": {
+          "kind": "number",
+          "value": 622,
+          "raw": "622"
+         }
+        },
+        {
+         "kind": "expr",
+         "expr": {
+          "kind": "number",
+          "value": 495,
+          "raw": "495"
+         }
+        }
+       ]
+      }
+     },
+     {
+      "key": {
+       "kind": "expr",
+       "expr": {
+        "kind": "string",
+        "value": "Lviv"
+       }
+      },
+      "value": {
+       "kind": "tuple",
+       "items": [
+        {
+         "kind": "expr",
+         "expr": {
+          "kind": "number",
+          "value": 148,
+          "raw": "148"
+         }
+        },
+        {
+         "kind": "expr",
+         "expr": {
+          "kind": "number",
+          "value": 427,
+          "raw": "427"
+         }
+        }
+       ]
+      }
+     },
+     {
+      "key": {
+       "kind": "expr",
+       "expr": {
+        "kind": "string",
+        "value": "Odesa"
+       }
+      },
+      "value": {
+       "kind": "tuple",
+       "items": [
+        {
+         "kind": "expr",
+         "expr": {
+          "kind": "number",
+          "value": 638,
+          "raw": "638"
+         }
+        },
+        {
+         "kind": "expr",
+         "expr": {
+          "kind": "number",
+          "value": 53,
+          "raw": "53"
+         }
+        }
+       ]
+      }
+     },
+     {
+      "key": {
+       "kind": "expr",
+       "expr": {
+        "kind": "string",
+        "value": "Kharkiv"
+       }
+      },
+      "value": {
+       "kind": "tuple",
+       "items": [
+        {
+         "kind": "expr",
+         "expr": {
+          "kind": "number",
+          "value": 1039,
+          "raw": "1039"
+         }
+        },
+        {
+         "kind": "expr",
+         "expr": {
+          "kind": "number",
+          "value": 444,
+          "raw": "444"
+         }
+        }
+       ]
+      }
+     },
+     {
+      "key": {
+       "kind": "expr",
+       "expr": {
+        "kind": "string",
+        "value": "Dnipro"
+       }
+      },
+      "value": {
+       "kind": "tuple",
+       "items": [
+        {
+         "kind": "expr",
+         "expr": {
+          "kind": "number",
+          "value": 953,
+          "raw": "953"
+         }
+        },
+        {
+         "kind": "expr",
+         "expr": {
+          "kind": "number",
+          "value": 274,
+          "raw": "274"
+         }
+        }
+       ]
+      }
+     },
+     {
+      "key": {
+       "kind": "expr",
+       "expr": {
+        "kind": "string",
+        "value": "Zaporizhzhia"
+       }
+      },
+      "value": {
+       "kind": "tuple",
+       "items": [
+        {
+         "kind": "expr",
+         "expr": {
+          "kind": "number",
+          "value": 960,
+          "raw": "960"
+         }
+        },
+        {
+         "kind": "expr",
+         "expr": {
+          "kind": "number",
+          "value": 205,
+          "raw": "205"
+         }
+        }
+       ]
+      }
+     },
+     {
+      "key": {
+       "kind": "expr",
+       "expr": {
+        "kind": "string",
+        "value": "Vinnytsia"
+       }
+      },
+      "value": {
+       "kind": "tuple",
+       "items": [
+        {
+         "kind": "expr",
+         "expr": {
+          "kind": "number",
+          "value": 473,
+          "raw": "473"
+         }
+        },
+        {
+         "kind": "expr",
+         "expr": {
+          "kind": "number",
+          "value": 360,
+          "raw": "360"
+         }
+        }
+       ]
+      }
+     },
+     {
+      "key": {
+       "kind": "expr",
+       "expr": {
+        "kind": "string",
+        "value": "Poltava"
+       }
+      },
+      "value": {
+       "kind": "tuple",
+       "items": [
+        {
+         "kind": "expr",
+         "expr": {
+          "kind": "number",
+          "value": 917,
+          "raw": "917"
+         }
+        },
+        {
+         "kind": "expr",
+         "expr": {
+          "kind": "number",
+          "value": 400,
+          "raw": "400"
+         }
+        }
+       ]
+      }
+     },
+     {
+      "key": {
+       "kind": "expr",
+       "expr": {
+        "kind": "string",
+        "value": "Chernihiv"
+       }
+      },
+      "value": {
+       "kind": "tuple",
+       "items": [
+        {
+         "kind": "expr",
+         "expr": {
+          "kind": "number",
+          "value": 678,
+          "raw": "678"
+         }
+        },
+        {
+         "kind": "expr",
+         "expr": {
+          "kind": "number",
+          "value": 611,
+          "raw": "611"
+         }
+        }
+       ]
+      }
+     },
+     {
+      "key": {
+       "kind": "expr",
+       "expr": {
+        "kind": "string",
+        "value": "Cherkasy"
+       }
+      },
+      "value": {
+       "kind": "tuple",
+       "items": [
+        {
+         "kind": "expr",
+         "expr": {
+          "kind": "number",
+          "value": 735,
+          "raw": "735"
+         }
+        },
+        {
+         "kind": "expr",
+         "expr": {
+          "kind": "number",
+          "value": 383,
+          "raw": "383"
+         }
+        }
+       ]
+      }
+     },
+     {
+      "key": {
+       "kind": "expr",
+       "expr": {
+        "kind": "string",
+        "value": "Zhytomyr"
+       }
+      },
+      "value": {
+       "kind": "tuple",
+       "items": [
+        {
+         "kind": "expr",
+         "expr": {
+          "kind": "number",
+          "value": 486,
+          "raw": "486"
+         }
+        },
+        {
+         "kind": "expr",
+         "expr": {
+          "kind": "number",
+          "value": 473,
+          "raw": "473"
+         }
+        }
+       ]
+      }
+     },
+     {
+      "key": {
+       "kind": "expr",
+       "expr": {
+        "kind": "string",
+        "value": "Sumy"
+       }
+      },
+      "value": {
+       "kind": "tuple",
+       "items": [
+        {
+         "kind": "expr",
+         "expr": {
+          "kind": "number",
+          "value": 935,
+          "raw": "935"
+         }
+        },
+        {
+         "kind": "expr",
+         "expr": {
+          "kind": "number",
+          "value": 547,
+          "raw": "547"
+         }
+        }
+       ]
+      }
+     },
+     {
+      "key": {
+       "kind": "expr",
+       "expr": {
+        "kind": "string",
+        "value": "Rivne"
+       }
+      },
+      "value": {
+       "kind": "tuple",
+       "items": [
+        {
+         "kind": "expr",
+         "expr": {
+          "kind": "number",
+          "value": 310,
+          "raw": "310"
+         }
+        },
+        {
+         "kind": "expr",
+         "expr": {
+          "kind": "number",
+          "value": 514,
+          "raw": "514"
+         }
+        }
+       ]
+      }
+     },
+     {
+      "key": {
+       "kind": "expr",
+       "expr": {
+        "kind": "string",
+        "value": "Ternopil"
+       }
+      },
+      "value": {
+       "kind": "tuple",
+       "items": [
+        {
+         "kind": "expr",
+         "expr": {
+          "kind": "number",
+          "value": 262,
+          "raw": "262"
+         }
+        },
+        {
+         "kind": "expr",
+         "expr": {
+          "kind": "number",
+          "value": 395,
+          "raw": "395"
+         }
+        }
+       ]
+      }
+     },
+     {
+      "key": {
+       "kind": "expr",
+       "expr": {
+        "kind": "string",
+        "value": "Ivano-Frankivsk"
+       }
+      },
+      "value": {
+       "kind": "tuple",
+       "items": [
+        {
+         "kind": "expr",
+         "expr": {
+          "kind": "number",
+          "value": 198,
+          "raw": "198"
+         }
+        },
+        {
+         "kind": "expr",
+         "expr": {
+          "kind": "number",
+          "value": 325,
+          "raw": "325"
+         }
+        }
+       ]
+      }
+     },
+     {
+      "key": {
+       "kind": "expr",
+       "expr": {
+        "kind": "string",
+        "value": "Lutsk"
+       }
+      },
+      "value": {
+       "kind": "tuple",
+       "items": [
+        {
+         "kind": "expr",
+         "expr": {
+          "kind": "number",
+          "value": 243,
+          "raw": "243"
+         }
+        },
+        {
+         "kind": "expr",
+         "expr": {
+          "kind": "number",
+          "value": 529,
+          "raw": "529"
+         }
+        }
+       ]
+      }
+     },
+     {
+      "key": {
+       "kind": "expr",
+       "expr": {
+        "kind": "string",
+        "value": "Uzhhorod"
+       }
+      },
+      "value": {
+       "kind": "tuple",
+       "items": [
+        {
+         "kind": "expr",
+         "expr": {
+          "kind": "number",
+          "value": 21,
+          "raw": "21"
+         }
+        },
+        {
+         "kind": "expr",
+         "expr": {
+          "kind": "number",
+          "value": 292,
+          "raw": "292"
+         }
+        }
+       ]
+      }
+     },
+     {
+      "key": {
+       "kind": "expr",
+       "expr": {
+        "kind": "string",
+        "value": "Chernivtsi"
+       }
+      },
+      "value": {
+       "kind": "tuple",
+       "items": [
+        {
+         "kind": "expr",
+         "expr": {
+          "kind": "number",
+          "value": 288,
+          "raw": "288"
+         }
+        },
+        {
+         "kind": "expr",
+         "expr": {
+          "kind": "number",
+          "value": 255,
+          "raw": "255"
+         }
+        }
+       ]
+      }
+     },
+     {
+      "key": {
+       "kind": "expr",
+       "expr": {
+        "kind": "string",
+        "value": "Khmelnytskyi"
+       }
+      },
+      "value": {
+       "kind": "tuple",
+       "items": [
+        {
+         "kind": "expr",
+         "expr": {
+          "kind": "number",
+          "value": 364,
+          "raw": "364"
+         }
+        },
+        {
+         "kind": "expr",
+         "expr": {
+          "kind": "number",
+          "value": 381,
+          "raw": "381"
+         }
+        }
+       ]
+      }
+     },
+     {
+      "key": {
+       "kind": "expr",
+       "expr": {
+        "kind": "string",
+        "value": "Mykolaiv"
+       }
+      },
+      "value": {
+       "kind": "tuple",
+       "items": [
+        {
+         "kind": "expr",
+         "expr": {
+          "kind": "number",
+          "value": 730,
+          "raw": "730"
+         }
+        },
+        {
+         "kind": "expr",
+         "expr": {
+          "kind": "number",
+          "value": 108,
+          "raw": "108"
+         }
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "kind": "decide",
+   "name": {
+    "text": "tour"
+   },
+   "shape": {
+    "kind": "permutation",
+    "of": {
+     "text": "Cities"
+    }
+   }
+  },
+  {
+   "kind": "objective",
+   "sense": "minimize",
+   "expr": {
+    "kind": "aggregate",
+    "op": "sum",
+    "binders": [
+     {
+      "names": [
+       {
+        "text": "a"
+       },
+       {
+        "text": "b"
+       }
+      ],
+      "tuple": true,
+      "source": {
+       "kind": "call",
+       "callee": {
+        "text": "cycle"
+       },
+       "args": [
+        {
+         "kind": "name",
+         "name": "tour"
+        }
+       ]
+      }
+     }
+    ],
+    "body": {
+     "kind": "call",
+     "callee": {
+      "text": "distance"
+     },
+     "args": [
+      {
+       "kind": "index",
+       "target": {
+        "kind": "name",
+        "name": "at"
+       },
+       "args": [
+        {
+         "kind": "name",
+         "name": "a"
+        }
+       ]
+      },
+      {
+       "kind": "index",
+       "target": {
+        "kind": "name",
+        "name": "at"
+       },
+       "args": [
+        {
+         "kind": "name",
+         "name": "b"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "kind": "show",
+   "target": {
+    "text": "tour"
+   },
+   "view": {
+    "text": "route"
+   },
+   "using": {
+    "text": "at"
+   }
+  },
+  {
+   "kind": "solve",
+   "backend": {
+    "text": "bees"
+   },
+   "args": [
+    {
+     "name": {
+      "text": "colony"
+     },
+     "value": {
+      "kind": "number",
+      "value": 40,
+      "raw": "40"
+     }
+    },
+    {
+     "name": {
+      "text": "cycles"
+     },
+     "value": {
+      "kind": "number",
+      "value": 2000,
+      "raw": "2000"
+     }
+    },
+    {
+     "name": {
+      "text": "seed"
+     },
+     "value": {
+      "kind": "number",
+      "value": 42,
+      "raw": "42"
+     }
+    }
+   ]
+  }
+ ]
+}

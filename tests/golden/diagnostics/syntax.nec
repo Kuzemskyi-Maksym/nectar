@@ -1,0 +1,5 @@
+st Exams = ["Math"]
+set Slots = [Monday, "Tuesday"]
+decide slot: Exams -> 1..6
+hard slot["Math"] == 1 && true
+minimize

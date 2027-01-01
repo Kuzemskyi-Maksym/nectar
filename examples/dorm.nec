@@ -1,0 +1,39 @@
+# Assign students to dormitory rooms: respect capacity and quiet hours, grant as many wishes as possible.
+problem Dormitory
+
+set Students = [
+  "Anna", "Bohdan", "Daryna", "Ivan", "Kateryna", "Marko", "Olena",
+  "Petro", "Sofiia", "Taras",
+]
+set Rooms = ["101", "102", "201", "202"]
+
+data beds: Rooms -> number = {"101": 3, "102": 2, "201": 3, "202": 2}
+data floor_no: Rooms -> number = {
+  "101": 1, "102": 1, "201": 2, "202": 2,
+}
+data early_bird: Students -> bool = {
+  "Anna": true, "Daryna": true, "Marko": true, "Petro": true,
+  else: false,
+}
+
+data friends: pairs<Students> = [
+  ("Anna", "Daryna"), ("Ivan", "Taras"), ("Olena", "Sofiia"),
+  ("Kateryna", "Sofiia"), ("Bohdan", "Marko"), ("Petro", "Ivan"),
+]
+data avoid: pairs<Students> = [
+  ("Bohdan", "Ivan"), ("Kateryna", "Petro"), ("Anna", "Olena"),
+]
+
+decide room: Students -> Rooms
+
+hard capacity: all r in Rooms: (count s in Students where room[s] == r) <= beds[r]
+hard apart: all (a, b) in avoid: room[a] != room[b]
+# Taras uses crutches and needs the ground floor.
+hard floor_no[room["Taras"]] == 1
+
+soft together weight 3: all (a, b) in friends: room[a] == room[b]
+soft sleep weight 2: all (a, b) in pairs(Students) where early_bird[a] != early_bird[b]: room[a] != room[b]
+
+show room as groups
+
+solve with bees(colony = 40, cycles = 800, seed = 11)

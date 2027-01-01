@@ -1,0 +1,21 @@
+error[N201]: cannot compare a member of Rooms with a number
+ --> type_mismatch.nec:6:22
+  |
+6 | hard all e in Exams: room[e] == slot[e]
+  |                      ^^^^^^^^^^^^^^^^^^ these are never equal
+
+error[N201]: a hard constraint must be a condition that is true or false
+ --> type_mismatch.nec:7:6
+  |
+7 | hard sum e in Exams: slot[e]
+  |      ^^^^^^^^^^^^^^^^^^^^^^^ this is a number
+  |
+  = help: compare it with something, e.g. `... <= 10`
+
+error[N201]: `minimize` needs a number
+ --> type_mismatch.nec:8:10
+  |
+8 | minimize sum e in Exams: slot[e] > 2
+  |          ^^^^^^^^^^^^^^^^^^^^^^^^^^^ this is a condition
+  |
+  = help: turn a condition into 0 or 1 with `penalty(...)`, or filter with `where`

@@ -1,0 +1,6 @@
+set Exams = ["Math", "Physics", "English"]
+set Slots = 1..4
+decide slot: Exams -> Slots
+set Slots = 1..3
+minimize max(slot)
+maximize min(slot)

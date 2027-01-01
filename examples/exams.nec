@@ -1,0 +1,32 @@
+# Spread seven exams over as few days as possible, without hurting anyone.
+problem ExamSchedule
+
+set Exams = [
+  "Math", "Physics", "Programming", "English", "History", "Databases",
+  "Statistics",
+]
+set Days = 1..6
+
+# Two exams conflict when at least one student takes both.
+data conflicts: pairs<Exams> = [
+  ("Math", "Physics"), ("Math", "Programming"), ("Physics", "English"),
+  ("Programming", "Databases"), ("Statistics", "Math"),
+  ("Statistics", "Databases"), ("History", "English"),
+  ("Databases", "English"),
+]
+let rooms_per_day = 2
+
+decide day: Exams -> Days
+
+hard no_clash: all (a, b) in conflicts: day[a] != day[b]
+hard rooms: all d in Days: (count e in Exams where day[e] == d) <= rooms_per_day
+hard day["History"] <= 3
+
+# Students like a free day between two of their exams.
+soft rest weight 2: sum (a, b) in conflicts: penalty(abs(day[a] - day[b]) < 2)
+
+minimize max(day) + rest
+
+show day as groups
+
+solve with bees(colony = 40, limit = 50, cycles = 500, seed = 42)

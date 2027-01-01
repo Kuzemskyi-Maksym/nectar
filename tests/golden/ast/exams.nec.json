@@ -1,0 +1,591 @@
+{
+ "statements": [
+  {
+   "kind": "problem",
+   "name": {
+    "text": "ExamSchedule"
+   }
+  },
+  {
+   "kind": "set",
+   "name": {
+    "text": "Exams"
+   },
+   "value": {
+    "kind": "labels",
+    "items": [
+     {
+      "kind": "string",
+      "value": "Math"
+     },
+     {
+      "kind": "string",
+      "value": "Physics"
+     },
+     {
+      "kind": "string",
+      "value": "Programming"
+     },
+     {
+      "kind": "string",
+      "value": "English"
+     },
+     {
+      "kind": "string",
+      "value": "History"
+     },
+     {
+      "kind": "string",
+      "value": "Databases"
+     },
+     {
+      "kind": "string",
+      "value": "Statistics"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "set",
+   "name": {
+    "text": "Days"
+   },
+   "value": {
+    "kind": "range",
+    "lo": {
+     "kind": "number",
+     "value": 1,
+     "raw": "1"
+    },
+    "hi": {
+     "kind": "number",
+     "value": 6,
+     "raw": "6"
+    }
+   }
+  },
+  {
+   "kind": "data",
+   "name": {
+    "text": "conflicts"
+   },
+   "type": {
+    "kind": "rows",
+    "form": "pairs",
+    "items": [
+     {
+      "kind": "named",
+      "name": "Exams"
+     }
+    ]
+   },
+   "value": {
+    "kind": "list",
+    "items": [
+     {
+      "kind": "tuple",
+      "items": [
+       {
+        "kind": "expr",
+        "expr": {
+         "kind": "string",
+         "value": "Math"
+        }
+       },
+       {
+        "kind": "expr",
+        "expr": {
+         "kind": "string",
+         "value": "Physics"
+        }
+       }
+      ]
+     },
+     {
+      "kind": "tuple",
+      "items": [
+       {
+        "kind": "expr",
+        "expr": {
+         "kind": "string",
+         "value": "Math"
+        }
+       },
+       {
+        "kind": "expr",
+        "expr": {
+         "kind": "string",
+         "value": "Programming"
+        }
+       }
+      ]
+     },
+     {
+      "kind": "tuple",
+      "items": [
+       {
+        "kind": "expr",
+        "expr": {
+         "kind": "string",
+         "value": "Physics"
+        }
+       },
+       {
+        "kind": "expr",
+        "expr": {
+         "kind": "string",
+         "value": "English"
+        }
+       }
+      ]
+     },
+     {
+      "kind": "tuple",
+      "items": [
+       {
+        "kind": "expr",
+        "expr": {
+         "kind": "string",
+         "value": "Programming"
+        }
+       },
+       {
+        "kind": "expr",
+        "expr": {
+         "kind": "string",
+         "value": "Databases"
+        }
+       }
+      ]
+     },
+     {
+      "kind": "tuple",
+      "items": [
+       {
+        "kind": "expr",
+        "expr": {
+         "kind": "string",
+         "value": "Statistics"
+        }
+       },
+       {
+        "kind": "expr",
+        "expr": {
+         "kind": "string",
+         "value": "Math"
+        }
+       }
+      ]
+     },
+     {
+      "kind": "tuple",
+      "items": [
+       {
+        "kind": "expr",
+        "expr": {
+         "kind": "string",
+         "value": "Statistics"
+        }
+       },
+       {
+        "kind": "expr",
+        "expr": {
+         "kind": "string",
+         "value": "Databases"
+        }
+       }
+      ]
+     },
+     {
+      "kind": "tuple",
+      "items": [
+       {
+        "kind": "expr",
+        "expr": {
+         "kind": "string",
+         "value": "History"
+        }
+       },
+       {
+        "kind": "expr",
+        "expr": {
+         "kind": "string",
+         "value": "English"
+        }
+       }
+      ]
+     },
+     {
+      "kind": "tuple",
+      "items": [
+       {
+        "kind": "expr",
+        "expr": {
+         "kind": "string",
+         "value": "Databases"
+        }
+       },
+       {
+        "kind": "expr",
+        "expr": {
+         "kind": "string",
+         "value": "English"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "kind": "let",
+   "name": {
+    "text": "rooms_per_day"
+   },
+   "value": {
+    "kind": "number",
+    "value": 2,
+    "raw": "2"
+   }
+  },
+  {
+   "kind": "decide",
+   "name": {
+    "text": "day"
+   },
+   "shape": {
+    "kind": "map",
+    "from": [
+     {
+      "text": "Exams"
+     }
+    ],
+    "distinct": false,
+    "to": {
+     "text": "Days"
+    }
+   }
+  },
+  {
+   "kind": "hard",
+   "name": {
+    "text": "no_clash"
+   },
+   "expr": {
+    "kind": "aggregate",
+    "op": "all",
+    "binders": [
+     {
+      "names": [
+       {
+        "text": "a"
+       },
+       {
+        "text": "b"
+       }
+      ],
+      "tuple": true,
+      "source": {
+       "kind": "name",
+       "name": "conflicts"
+      }
+     }
+    ],
+    "body": {
+     "kind": "binary",
+     "op": "!=",
+     "left": {
+      "kind": "index",
+      "target": {
+       "kind": "name",
+       "name": "day"
+      },
+      "args": [
+       {
+        "kind": "name",
+        "name": "a"
+       }
+      ]
+     },
+     "right": {
+      "kind": "index",
+      "target": {
+       "kind": "name",
+       "name": "day"
+      },
+      "args": [
+       {
+        "kind": "name",
+        "name": "b"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "kind": "hard",
+   "name": {
+    "text": "rooms"
+   },
+   "expr": {
+    "kind": "aggregate",
+    "op": "all",
+    "binders": [
+     {
+      "names": [
+       {
+        "text": "d"
+       }
+      ],
+      "tuple": false,
+      "source": {
+       "kind": "name",
+       "name": "Days"
+      }
+     }
+    ],
+    "body": {
+     "kind": "binary",
+     "op": "<=",
+     "left": {
+      "kind": "aggregate",
+      "op": "count",
+      "binders": [
+       {
+        "names": [
+         {
+          "text": "e"
+         }
+        ],
+        "tuple": false,
+        "source": {
+         "kind": "name",
+         "name": "Exams"
+        }
+       }
+      ],
+      "where": {
+       "kind": "binary",
+       "op": "==",
+       "left": {
+        "kind": "index",
+        "target": {
+         "kind": "name",
+         "name": "day"
+        },
+        "args": [
+         {
+          "kind": "name",
+          "name": "e"
+         }
+        ]
+       },
+       "right": {
+        "kind": "name",
+        "name": "d"
+       }
+      }
+     },
+     "right": {
+      "kind": "name",
+      "name": "rooms_per_day"
+     }
+    }
+   }
+  },
+  {
+   "kind": "hard",
+   "expr": {
+    "kind": "binary",
+    "op": "<=",
+    "left": {
+     "kind": "index",
+     "target": {
+      "kind": "name",
+      "name": "day"
+     },
+     "args": [
+      {
+       "kind": "string",
+       "value": "History"
+      }
+     ]
+    },
+    "right": {
+     "kind": "number",
+     "value": 3,
+     "raw": "3"
+    }
+   }
+  },
+  {
+   "kind": "soft",
+   "name": {
+    "text": "rest"
+   },
+   "weight": {
+    "kind": "number",
+    "value": 2,
+    "raw": "2"
+   },
+   "expr": {
+    "kind": "aggregate",
+    "op": "sum",
+    "binders": [
+     {
+      "names": [
+       {
+        "text": "a"
+       },
+       {
+        "text": "b"
+       }
+      ],
+      "tuple": true,
+      "source": {
+       "kind": "name",
+       "name": "conflicts"
+      }
+     }
+    ],
+    "body": {
+     "kind": "call",
+     "callee": {
+      "text": "penalty"
+     },
+     "args": [
+      {
+       "kind": "binary",
+       "op": "<",
+       "left": {
+        "kind": "call",
+        "callee": {
+         "text": "abs"
+        },
+        "args": [
+         {
+          "kind": "binary",
+          "op": "-",
+          "left": {
+           "kind": "index",
+           "target": {
+            "kind": "name",
+            "name": "day"
+           },
+           "args": [
+            {
+             "kind": "name",
+             "name": "a"
+            }
+           ]
+          },
+          "right": {
+           "kind": "index",
+           "target": {
+            "kind": "name",
+            "name": "day"
+           },
+           "args": [
+            {
+             "kind": "name",
+             "name": "b"
+            }
+           ]
+          }
+         }
+        ]
+       },
+       "right": {
+        "kind": "number",
+        "value": 2,
+        "raw": "2"
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "kind": "objective",
+   "sense": "minimize",
+   "expr": {
+    "kind": "binary",
+    "op": "+",
+    "left": {
+     "kind": "call",
+     "callee": {
+      "text": "max"
+     },
+     "args": [
+      {
+       "kind": "name",
+       "name": "day"
+      }
+     ]
+    },
+    "right": {
+     "kind": "name",
+     "name": "rest"
+    }
+   }
+  },
+  {
+   "kind": "show",
+   "target": {
+    "text": "day"
+   },
+   "view": {
+    "text": "groups"
+   }
+  },
+  {
+   "kind": "solve",
+   "backend": {
+    "text": "bees"
+   },
+   "args": [
+    {
+     "name": {
+      "text": "colony"
+     },
+     "value": {
+      "kind": "number",
+      "value": 40,
+      "raw": "40"
+     }
+    },
+    {
+     "name": {
+      "text": "limit"
+     },
+     "value": {
+      "kind": "number",
+      "value": 50,
+      "raw": "50"
+     }
+    },
+    {
+     "name": {
+      "text": "cycles"
+     },
+     "value": {
+      "kind": "number",
+      "value": 500,
+      "raw": "500"
+     }
+    },
+    {
+     "name": {
+      "text": "seed"
+     },
+     "value": {
+      "kind": "number",
+      "value": 42,
+      "raw": "42"
+     }
+    }
+   ]
+  }
+ ]
+}

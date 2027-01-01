@@ -1,0 +1,7 @@
+error[N400]: index 6 is outside `load`, which is defined for 1..5
+ --> range_loop.nec:3:37
+  |
+3 | hard all d in Days: load[d] != load[d + 1]
+  |                                     ^^^^^
+  |
+  = help: shorten the loop, or add a `where` condition

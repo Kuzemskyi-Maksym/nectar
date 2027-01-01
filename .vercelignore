@@ -1,0 +1,9 @@
+PROMPT.md
+.work
+.venv
+node_modules
+dist
+docs
+e2e
+tests
+test-results

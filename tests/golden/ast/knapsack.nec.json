@@ -1,0 +1,893 @@
+{
+ "statements": [
+  {
+   "kind": "problem",
+   "name": {
+    "text": "Knapsack"
+   }
+  },
+  {
+   "kind": "set",
+   "name": {
+    "text": "Items"
+   },
+   "value": {
+    "kind": "labels",
+    "items": [
+     {
+      "kind": "string",
+      "value": "tent"
+     },
+     {
+      "kind": "string",
+      "value": "stove"
+     },
+     {
+      "kind": "string",
+      "value": "water"
+     },
+     {
+      "kind": "string",
+      "value": "rope"
+     },
+     {
+      "kind": "string",
+      "value": "camera"
+     },
+     {
+      "kind": "string",
+      "value": "laptop"
+     },
+     {
+      "kind": "string",
+      "value": "jacket"
+     },
+     {
+      "kind": "string",
+      "value": "food"
+     },
+     {
+      "kind": "string",
+      "value": "first aid"
+     },
+     {
+      "kind": "string",
+      "value": "book"
+     },
+     {
+      "kind": "string",
+      "value": "lamp"
+     },
+     {
+      "kind": "string",
+      "value": "blanket"
+     },
+     {
+      "kind": "string",
+      "value": "axe"
+     },
+     {
+      "kind": "string",
+      "value": "map"
+     },
+     {
+      "kind": "string",
+      "value": "guitar"
+     },
+     {
+      "kind": "string",
+      "value": "binoculars"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "data",
+   "name": {
+    "text": "weight"
+   },
+   "type": {
+    "kind": "map",
+    "from": [
+     {
+      "kind": "named",
+      "name": "Items"
+     }
+    ],
+    "to": {
+     "kind": "named",
+     "name": "number"
+    }
+   },
+   "value": {
+    "kind": "map",
+    "entries": [
+     {
+      "key": {
+       "kind": "expr",
+       "expr": {
+        "kind": "string",
+        "value": "tent"
+       }
+      },
+      "value": {
+       "kind": "expr",
+       "expr": {
+        "kind": "number",
+        "value": 6,
+        "raw": "6"
+       }
+      }
+     },
+     {
+      "key": {
+       "kind": "expr",
+       "expr": {
+        "kind": "string",
+        "value": "stove"
+       }
+      },
+      "value": {
+       "kind": "expr",
+       "expr": {
+        "kind": "number",
+        "value": 2.5,
+        "raw": "2.5"
+       }
+      }
+     },
+     {
+      "key": {
+       "kind": "expr",
+       "expr": {
+        "kind": "string",
+        "value": "water"
+       }
+      },
+      "value": {
+       "kind": "expr",
+       "expr": {
+        "kind": "number",
+        "value": 4,
+        "raw": "4"
+       }
+      }
+     },
+     {
+      "key": {
+       "kind": "expr",
+       "expr": {
+        "kind": "string",
+        "value": "rope"
+       }
+      },
+      "value": {
+       "kind": "expr",
+       "expr": {
+        "kind": "number",
+        "value": 2,
+        "raw": "2"
+       }
+      }
+     },
+     {
+      "key": {
+       "kind": "expr",
+       "expr": {
+        "kind": "string",
+        "value": "camera"
+       }
+      },
+      "value": {
+       "kind": "expr",
+       "expr": {
+        "kind": "number",
+        "value": 1.5,
+        "raw": "1.5"
+       }
+      }
+     },
+     {
+      "key": {
+       "kind": "expr",
+       "expr": {
+        "kind": "string",
+        "value": "laptop"
+       }
+      },
+      "value": {
+       "kind": "expr",
+       "expr": {
+        "kind": "number",
+        "value": 2.5,
+        "raw": "2.5"
+       }
+      }
+     },
+     {
+      "key": {
+       "kind": "expr",
+       "expr": {
+        "kind": "string",
+        "value": "jacket"
+       }
+      },
+      "value": {
+       "kind": "expr",
+       "expr": {
+        "kind": "number",
+        "value": 1.5,
+        "raw": "1.5"
+       }
+      }
+     },
+     {
+      "key": {
+       "kind": "expr",
+       "expr": {
+        "kind": "string",
+        "value": "food"
+       }
+      },
+      "value": {
+       "kind": "expr",
+       "expr": {
+        "kind": "number",
+        "value": 5,
+        "raw": "5"
+       }
+      }
+     },
+     {
+      "key": {
+       "kind": "expr",
+       "expr": {
+        "kind": "string",
+        "value": "first aid"
+       }
+      },
+      "value": {
+       "kind": "expr",
+       "expr": {
+        "kind": "number",
+        "value": 1,
+        "raw": "1"
+       }
+      }
+     },
+     {
+      "key": {
+       "kind": "expr",
+       "expr": {
+        "kind": "string",
+        "value": "book"
+       }
+      },
+      "value": {
+       "kind": "expr",
+       "expr": {
+        "kind": "number",
+        "value": 0.8,
+        "raw": "0.8"
+       }
+      }
+     },
+     {
+      "key": {
+       "kind": "expr",
+       "expr": {
+        "kind": "string",
+        "value": "lamp"
+       }
+      },
+      "value": {
+       "kind": "expr",
+       "expr": {
+        "kind": "number",
+        "value": 0.6,
+        "raw": "0.6"
+       }
+      }
+     },
+     {
+      "key": {
+       "kind": "expr",
+       "expr": {
+        "kind": "string",
+        "value": "blanket"
+       }
+      },
+      "value": {
+       "kind": "expr",
+       "expr": {
+        "kind": "number",
+        "value": 3,
+        "raw": "3"
+       }
+      }
+     },
+     {
+      "key": {
+       "kind": "expr",
+       "expr": {
+        "kind": "string",
+        "value": "axe"
+       }
+      },
+      "value": {
+       "kind": "expr",
+       "expr": {
+        "kind": "number",
+        "value": 2.2,
+        "raw": "2.2"
+       }
+      }
+     },
+     {
+      "key": {
+       "kind": "expr",
+       "expr": {
+        "kind": "string",
+        "value": "map"
+       }
+      },
+      "value": {
+       "kind": "expr",
+       "expr": {
+        "kind": "number",
+        "value": 0.2,
+        "raw": "0.2"
+       }
+      }
+     },
+     {
+      "key": {
+       "kind": "expr",
+       "expr": {
+        "kind": "string",
+        "value": "guitar"
+       }
+      },
+      "value": {
+       "kind": "expr",
+       "expr": {
+        "kind": "number",
+        "value": 3.5,
+        "raw": "3.5"
+       }
+      }
+     },
+     {
+      "key": {
+       "kind": "expr",
+       "expr": {
+        "kind": "string",
+        "value": "binoculars"
+       }
+      },
+      "value": {
+       "kind": "expr",
+       "expr": {
+        "kind": "number",
+        "value": 0.9,
+        "raw": "0.9"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "kind": "data",
+   "name": {
+    "text": "value"
+   },
+   "type": {
+    "kind": "map",
+    "from": [
+     {
+      "kind": "named",
+      "name": "Items"
+     }
+    ],
+    "to": {
+     "kind": "named",
+     "name": "number"
+    }
+   },
+   "value": {
+    "kind": "map",
+    "entries": [
+     {
+      "key": {
+       "kind": "expr",
+       "expr": {
+        "kind": "string",
+        "value": "tent"
+       }
+      },
+      "value": {
+       "kind": "expr",
+       "expr": {
+        "kind": "number",
+        "value": 50,
+        "raw": "50"
+       }
+      }
+     },
+     {
+      "key": {
+       "kind": "expr",
+       "expr": {
+        "kind": "string",
+        "value": "stove"
+       }
+      },
+      "value": {
+       "kind": "expr",
+       "expr": {
+        "kind": "number",
+        "value": 22,
+        "raw": "22"
+       }
+      }
+     },
+     {
+      "key": {
+       "kind": "expr",
+       "expr": {
+        "kind": "string",
+        "value": "water"
+       }
+      },
+      "value": {
+       "kind": "expr",
+       "expr": {
+        "kind": "number",
+        "value": 45,
+        "raw": "45"
+       }
+      }
+     },
+     {
+      "key": {
+       "kind": "expr",
+       "expr": {
+        "kind": "string",
+        "value": "rope"
+       }
+      },
+      "value": {
+       "kind": "expr",
+       "expr": {
+        "kind": "number",
+        "value": 12,
+        "raw": "12"
+       }
+      }
+     },
+     {
+      "key": {
+       "kind": "expr",
+       "expr": {
+        "kind": "string",
+        "value": "camera"
+       }
+      },
+      "value": {
+       "kind": "expr",
+       "expr": {
+        "kind": "number",
+        "value": 15,
+        "raw": "15"
+       }
+      }
+     },
+     {
+      "key": {
+       "kind": "expr",
+       "expr": {
+        "kind": "string",
+        "value": "laptop"
+       }
+      },
+      "value": {
+       "kind": "expr",
+       "expr": {
+        "kind": "number",
+        "value": 8,
+        "raw": "8"
+       }
+      }
+     },
+     {
+      "key": {
+       "kind": "expr",
+       "expr": {
+        "kind": "string",
+        "value": "jacket"
+       }
+      },
+      "value": {
+       "kind": "expr",
+       "expr": {
+        "kind": "number",
+        "value": 24,
+        "raw": "24"
+       }
+      }
+     },
+     {
+      "key": {
+       "kind": "expr",
+       "expr": {
+        "kind": "string",
+        "value": "food"
+       }
+      },
+      "value": {
+       "kind": "expr",
+       "expr": {
+        "kind": "number",
+        "value": 48,
+        "raw": "48"
+       }
+      }
+     },
+     {
+      "key": {
+       "kind": "expr",
+       "expr": {
+        "kind": "string",
+        "value": "first aid"
+       }
+      },
+      "value": {
+       "kind": "expr",
+       "expr": {
+        "kind": "number",
+        "value": 30,
+        "raw": "30"
+       }
+      }
+     },
+     {
+      "key": {
+       "kind": "expr",
+       "expr": {
+        "kind": "string",
+        "value": "book"
+       }
+      },
+      "value": {
+       "kind": "expr",
+       "expr": {
+        "kind": "number",
+        "value": 6,
+        "raw": "6"
+       }
+      }
+     },
+     {
+      "key": {
+       "kind": "expr",
+       "expr": {
+        "kind": "string",
+        "value": "lamp"
+       }
+      },
+      "value": {
+       "kind": "expr",
+       "expr": {
+        "kind": "number",
+        "value": 14,
+        "raw": "14"
+       }
+      }
+     },
+     {
+      "key": {
+       "kind": "expr",
+       "expr": {
+        "kind": "string",
+        "value": "blanket"
+       }
+      },
+      "value": {
+       "kind": "expr",
+       "expr": {
+        "kind": "number",
+        "value": 20,
+        "raw": "20"
+       }
+      }
+     },
+     {
+      "key": {
+       "kind": "expr",
+       "expr": {
+        "kind": "string",
+        "value": "axe"
+       }
+      },
+      "value": {
+       "kind": "expr",
+       "expr": {
+        "kind": "number",
+        "value": 10,
+        "raw": "10"
+       }
+      }
+     },
+     {
+      "key": {
+       "kind": "expr",
+       "expr": {
+        "kind": "string",
+        "value": "map"
+       }
+      },
+      "value": {
+       "kind": "expr",
+       "expr": {
+        "kind": "number",
+        "value": 16,
+        "raw": "16"
+       }
+      }
+     },
+     {
+      "key": {
+       "kind": "expr",
+       "expr": {
+        "kind": "string",
+        "value": "guitar"
+       }
+      },
+      "value": {
+       "kind": "expr",
+       "expr": {
+        "kind": "number",
+        "value": 9,
+        "raw": "9"
+       }
+      }
+     },
+     {
+      "key": {
+       "kind": "expr",
+       "expr": {
+        "kind": "string",
+        "value": "binoculars"
+       }
+      },
+      "value": {
+       "kind": "expr",
+       "expr": {
+        "kind": "number",
+        "value": 7,
+        "raw": "7"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "kind": "let",
+   "name": {
+    "text": "capacity"
+   },
+   "value": {
+    "kind": "number",
+    "value": 20,
+    "raw": "20"
+   }
+  },
+  {
+   "kind": "decide",
+   "name": {
+    "text": "take"
+   },
+   "shape": {
+    "kind": "map",
+    "from": [
+     {
+      "text": "Items"
+     }
+    ],
+    "distinct": false,
+    "to": {
+     "text": "bool"
+    }
+   }
+  },
+  {
+   "kind": "hard",
+   "name": {
+    "text": "fits"
+   },
+   "expr": {
+    "kind": "binary",
+    "op": "<=",
+    "left": {
+     "kind": "aggregate",
+     "op": "sum",
+     "binders": [
+      {
+       "names": [
+        {
+         "text": "i"
+        }
+       ],
+       "tuple": false,
+       "source": {
+        "kind": "name",
+        "name": "Items"
+       }
+      }
+     ],
+     "where": {
+      "kind": "index",
+      "target": {
+       "kind": "name",
+       "name": "take"
+      },
+      "args": [
+       {
+        "kind": "name",
+        "name": "i"
+       }
+      ]
+     },
+     "body": {
+      "kind": "index",
+      "target": {
+       "kind": "name",
+       "name": "weight"
+      },
+      "args": [
+       {
+        "kind": "name",
+        "name": "i"
+       }
+      ]
+     }
+    },
+    "right": {
+     "kind": "name",
+     "name": "capacity"
+    }
+   }
+  },
+  {
+   "kind": "hard",
+   "expr": {
+    "kind": "binary",
+    "op": "implies",
+    "left": {
+     "kind": "index",
+     "target": {
+      "kind": "name",
+      "name": "take"
+     },
+     "args": [
+      {
+       "kind": "string",
+       "value": "stove"
+      }
+     ]
+    },
+    "right": {
+     "kind": "index",
+     "target": {
+      "kind": "name",
+      "name": "take"
+     },
+     "args": [
+      {
+       "kind": "string",
+       "value": "food"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "kind": "objective",
+   "sense": "maximize",
+   "expr": {
+    "kind": "aggregate",
+    "op": "sum",
+    "binders": [
+     {
+      "names": [
+       {
+        "text": "i"
+       }
+      ],
+      "tuple": false,
+      "source": {
+       "kind": "name",
+       "name": "Items"
+      }
+     }
+    ],
+    "where": {
+     "kind": "index",
+     "target": {
+      "kind": "name",
+      "name": "take"
+     },
+     "args": [
+      {
+       "kind": "name",
+       "name": "i"
+      }
+     ]
+    },
+    "body": {
+     "kind": "index",
+     "target": {
+      "kind": "name",
+      "name": "value"
+     },
+     "args": [
+      {
+       "kind": "name",
+       "name": "i"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "kind": "solve",
+   "backend": {
+    "text": "bees"
+   },
+   "args": [
+    {
+     "name": {
+      "text": "colony"
+     },
+     "value": {
+      "kind": "number",
+      "value": 40,
+      "raw": "40"
+     }
+    },
+    {
+     "name": {
+      "text": "limit"
+     },
+     "value": {
+      "kind": "number",
+      "value": 30,
+      "raw": "30"
+     }
+    },
+    {
+     "name": {
+      "text": "cycles"
+     },
+     "value": {
+      "kind": "number",
+      "value": 1500,
+      "raw": "1500"
+     }
+    },
+    {
+     "name": {
+      "text": "seed"
+     },
+     "value": {
+      "kind": "number",
+      "value": 7,
+      "raw": "7"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,7 @@
+error[N400]: division by zero
+ --> runtime_index.nec:4:80
+  |
+4 | minimize sum i in Slots: penalty(slot[if i == 1 then "Math" else "English"] == 10 / (i - 2))
+  |                                                                                ^^^^^^^^^^^^
+  |
+  = help: guard it: `if y == 0 then ... else x / y`

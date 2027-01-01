@@ -1,0 +1,608 @@
+{
+ "statements": [
+  {
+   "kind": "problem",
+   "name": {
+    "text": "MapColoring"
+   }
+  },
+  {
+   "kind": "set",
+   "name": {
+    "text": "Regions"
+   },
+   "value": {
+    "kind": "labels",
+    "items": [
+     {
+      "kind": "string",
+      "value": "Kyiv"
+     },
+     {
+      "kind": "string",
+      "value": "Chernihiv"
+     },
+     {
+      "kind": "string",
+      "value": "Sumy"
+     },
+     {
+      "kind": "string",
+      "value": "Poltava"
+     },
+     {
+      "kind": "string",
+      "value": "Cherkasy"
+     },
+     {
+      "kind": "string",
+      "value": "Vinnytsia"
+     },
+     {
+      "kind": "string",
+      "value": "Zhytomyr"
+     },
+     {
+      "kind": "string",
+      "value": "Kirovohrad"
+     },
+     {
+      "kind": "string",
+      "value": "Kharkiv"
+     },
+     {
+      "kind": "string",
+      "value": "Dnipro"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "set",
+   "name": {
+    "text": "Colors"
+   },
+   "value": {
+    "kind": "labels",
+    "items": [
+     {
+      "kind": "string",
+      "value": "amber"
+     },
+     {
+      "kind": "string",
+      "value": "violet"
+     },
+     {
+      "kind": "string",
+      "value": "teal"
+     },
+     {
+      "kind": "string",
+      "value": "coral"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "data",
+   "name": {
+    "text": "borders"
+   },
+   "type": {
+    "kind": "rows",
+    "form": "pairs",
+    "items": [
+     {
+      "kind": "named",
+      "name": "Regions"
+     }
+    ]
+   },
+   "value": {
+    "kind": "list",
+    "items": [
+     {
+      "kind": "tuple",
+      "items": [
+       {
+        "kind": "expr",
+        "expr": {
+         "kind": "string",
+         "value": "Kyiv"
+        }
+       },
+       {
+        "kind": "expr",
+        "expr": {
+         "kind": "string",
+         "value": "Chernihiv"
+        }
+       }
+      ]
+     },
+     {
+      "kind": "tuple",
+      "items": [
+       {
+        "kind": "expr",
+        "expr": {
+         "kind": "string",
+         "value": "Kyiv"
+        }
+       },
+       {
+        "kind": "expr",
+        "expr": {
+         "kind": "string",
+         "value": "Poltava"
+        }
+       }
+      ]
+     },
+     {
+      "kind": "tuple",
+      "items": [
+       {
+        "kind": "expr",
+        "expr": {
+         "kind": "string",
+         "value": "Kyiv"
+        }
+       },
+       {
+        "kind": "expr",
+        "expr": {
+         "kind": "string",
+         "value": "Cherkasy"
+        }
+       }
+      ]
+     },
+     {
+      "kind": "tuple",
+      "items": [
+       {
+        "kind": "expr",
+        "expr": {
+         "kind": "string",
+         "value": "Kyiv"
+        }
+       },
+       {
+        "kind": "expr",
+        "expr": {
+         "kind": "string",
+         "value": "Vinnytsia"
+        }
+       }
+      ]
+     },
+     {
+      "kind": "tuple",
+      "items": [
+       {
+        "kind": "expr",
+        "expr": {
+         "kind": "string",
+         "value": "Kyiv"
+        }
+       },
+       {
+        "kind": "expr",
+        "expr": {
+         "kind": "string",
+         "value": "Zhytomyr"
+        }
+       }
+      ]
+     },
+     {
+      "kind": "tuple",
+      "items": [
+       {
+        "kind": "expr",
+        "expr": {
+         "kind": "string",
+         "value": "Chernihiv"
+        }
+       },
+       {
+        "kind": "expr",
+        "expr": {
+         "kind": "string",
+         "value": "Sumy"
+        }
+       }
+      ]
+     },
+     {
+      "kind": "tuple",
+      "items": [
+       {
+        "kind": "expr",
+        "expr": {
+         "kind": "string",
+         "value": "Chernihiv"
+        }
+       },
+       {
+        "kind": "expr",
+        "expr": {
+         "kind": "string",
+         "value": "Poltava"
+        }
+       }
+      ]
+     },
+     {
+      "kind": "tuple",
+      "items": [
+       {
+        "kind": "expr",
+        "expr": {
+         "kind": "string",
+         "value": "Sumy"
+        }
+       },
+       {
+        "kind": "expr",
+        "expr": {
+         "kind": "string",
+         "value": "Poltava"
+        }
+       }
+      ]
+     },
+     {
+      "kind": "tuple",
+      "items": [
+       {
+        "kind": "expr",
+        "expr": {
+         "kind": "string",
+         "value": "Sumy"
+        }
+       },
+       {
+        "kind": "expr",
+        "expr": {
+         "kind": "string",
+         "value": "Kharkiv"
+        }
+       }
+      ]
+     },
+     {
+      "kind": "tuple",
+      "items": [
+       {
+        "kind": "expr",
+        "expr": {
+         "kind": "string",
+         "value": "Poltava"
+        }
+       },
+       {
+        "kind": "expr",
+        "expr": {
+         "kind": "string",
+         "value": "Cherkasy"
+        }
+       }
+      ]
+     },
+     {
+      "kind": "tuple",
+      "items": [
+       {
+        "kind": "expr",
+        "expr": {
+         "kind": "string",
+         "value": "Poltava"
+        }
+       },
+       {
+        "kind": "expr",
+        "expr": {
+         "kind": "string",
+         "value": "Kirovohrad"
+        }
+       }
+      ]
+     },
+     {
+      "kind": "tuple",
+      "items": [
+       {
+        "kind": "expr",
+        "expr": {
+         "kind": "string",
+         "value": "Poltava"
+        }
+       },
+       {
+        "kind": "expr",
+        "expr": {
+         "kind": "string",
+         "value": "Kharkiv"
+        }
+       }
+      ]
+     },
+     {
+      "kind": "tuple",
+      "items": [
+       {
+        "kind": "expr",
+        "expr": {
+         "kind": "string",
+         "value": "Poltava"
+        }
+       },
+       {
+        "kind": "expr",
+        "expr": {
+         "kind": "string",
+         "value": "Dnipro"
+        }
+       }
+      ]
+     },
+     {
+      "kind": "tuple",
+      "items": [
+       {
+        "kind": "expr",
+        "expr": {
+         "kind": "string",
+         "value": "Cherkasy"
+        }
+       },
+       {
+        "kind": "expr",
+        "expr": {
+         "kind": "string",
+         "value": "Vinnytsia"
+        }
+       }
+      ]
+     },
+     {
+      "kind": "tuple",
+      "items": [
+       {
+        "kind": "expr",
+        "expr": {
+         "kind": "string",
+         "value": "Cherkasy"
+        }
+       },
+       {
+        "kind": "expr",
+        "expr": {
+         "kind": "string",
+         "value": "Kirovohrad"
+        }
+       }
+      ]
+     },
+     {
+      "kind": "tuple",
+      "items": [
+       {
+        "kind": "expr",
+        "expr": {
+         "kind": "string",
+         "value": "Vinnytsia"
+        }
+       },
+       {
+        "kind": "expr",
+        "expr": {
+         "kind": "string",
+         "value": "Zhytomyr"
+        }
+       }
+      ]
+     },
+     {
+      "kind": "tuple",
+      "items": [
+       {
+        "kind": "expr",
+        "expr": {
+         "kind": "string",
+         "value": "Vinnytsia"
+        }
+       },
+       {
+        "kind": "expr",
+        "expr": {
+         "kind": "string",
+         "value": "Kirovohrad"
+        }
+       }
+      ]
+     },
+     {
+      "kind": "tuple",
+      "items": [
+       {
+        "kind": "expr",
+        "expr": {
+         "kind": "string",
+         "value": "Kirovohrad"
+        }
+       },
+       {
+        "kind": "expr",
+        "expr": {
+         "kind": "string",
+         "value": "Dnipro"
+        }
+       }
+      ]
+     },
+     {
+      "kind": "tuple",
+      "items": [
+       {
+        "kind": "expr",
+        "expr": {
+         "kind": "string",
+         "value": "Kharkiv"
+        }
+       },
+       {
+        "kind": "expr",
+        "expr": {
+         "kind": "string",
+         "value": "Dnipro"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "kind": "decide",
+   "name": {
+    "text": "color"
+   },
+   "shape": {
+    "kind": "map",
+    "from": [
+     {
+      "text": "Regions"
+     }
+    ],
+    "distinct": false,
+    "to": {
+     "text": "Colors"
+    }
+   }
+  },
+  {
+   "kind": "hard",
+   "expr": {
+    "kind": "aggregate",
+    "op": "all",
+    "binders": [
+     {
+      "names": [
+       {
+        "text": "a"
+       },
+       {
+        "text": "b"
+       }
+      ],
+      "tuple": true,
+      "source": {
+       "kind": "name",
+       "name": "borders"
+      }
+     }
+    ],
+    "body": {
+     "kind": "binary",
+     "op": "!=",
+     "left": {
+      "kind": "index",
+      "target": {
+       "kind": "name",
+       "name": "color"
+      },
+      "args": [
+       {
+        "kind": "name",
+        "name": "a"
+       }
+      ]
+     },
+     "right": {
+      "kind": "index",
+      "target": {
+       "kind": "name",
+       "name": "color"
+      },
+      "args": [
+       {
+        "kind": "name",
+        "name": "b"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "kind": "objective",
+   "sense": "minimize",
+   "expr": {
+    "kind": "call",
+    "callee": {
+     "text": "used"
+    },
+    "args": [
+     {
+      "kind": "name",
+      "name": "color"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "show",
+   "target": {
+    "text": "color"
+   },
+   "view": {
+    "text": "graph"
+   },
+   "using": {
+    "text": "borders"
+   }
+  },
+  {
+   "kind": "solve",
+   "backend": {
+    "text": "bees"
+   },
+   "args": [
+    {
+     "name": {
+      "text": "colony"
+     },
+     "value": {
+      "kind": "number",
+      "value": 30,
+      "raw": "30"
+     }
+    },
+    {
+     "name": {
+      "text": "cycles"
+     },
+     "value": {
+      "kind": "number",
+      "value": 300,
+      "raw": "300"
+     }
+    },
+    {
+     "name": {
+      "text": "seed"
+     },
+     "value": {
+      "kind": "number",
+      "value": 3,
+      "raw": "3"
+     }
+    }
+   ]
+  }
+ ]
+}

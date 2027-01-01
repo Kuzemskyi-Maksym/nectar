@@ -1,0 +1,7 @@
+error[N400]: brute force would need 1.0e+26 candidates; the limit is 5,000,000
+ --> brute_limit.nec:4:1
+  |
+4 | solve with brute
+  | ^^^^^^^^^^^^^^^^
+  |
+  = help: use `solve with bees(...)`, or raise the limit with `solve with brute(max = ...)`

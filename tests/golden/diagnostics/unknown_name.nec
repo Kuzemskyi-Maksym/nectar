@@ -1,0 +1,5 @@
+set Exams = ["Math", "Physics", "English"]
+set Slots = 1..4
+decide slot: Exams -> Slots
+hard slto["Math"] != 2
+minimize mxa(slot)

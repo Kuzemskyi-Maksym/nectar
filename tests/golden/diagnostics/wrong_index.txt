@@ -1,0 +1,11 @@
+error[N203]: `slot` takes 1 key (Exams), got 2
+ --> wrong_index.nec:4:6
+  |
+4 | hard slot["Math", "Physics"] == 1
+  |      ^^^^^^^^^^^^^^^^^^^^^^^
+
+error[N201]: `slot` is indexed by `Exams`
+ --> wrong_index.nec:6:27
+  |
+6 | hard slot["Math"] != slot[9]
+  |                           ^ this is a number

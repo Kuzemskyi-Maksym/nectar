@@ -1,0 +1,15 @@
+error[N205]: this key appears twice
+ --> missing_entries.nec:2:44
+  |
+2 | data weight: Items -> number = {"tent": 5, "tent": 6}
+  |                                            ^^^^^^
+2 | data weight: Items -> number = {"tent": 5, "tent": 6}
+  |                                 ------ first given here
+
+error[N205]: `price` has no value for "stove", "rope", "axe" and 1 more
+ --> missing_entries.nec:3:6
+  |
+3 | data price: Items -> number = {"tent": 5}
+  |      ^^^^^
+  |
+  = help: add the missing entries, or a default: `else: 0`

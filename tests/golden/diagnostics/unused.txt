@@ -1,0 +1,23 @@
+warning[N300]: `fee` is never used
+ --> unused.nec:4:6
+  |
+4 | data fee: Exams -> number = {"Math": 1, "Physics": 2, "English": 3}
+  |      ^^^
+  |
+  = help: remove it, or use it in a constraint
+
+warning[N300]: loop variable `e` is never used
+ --> unused.nec:5:10
+  |
+5 | hard all e in Exams: slot["Math"] != 3
+  |          ^
+  |
+  = help: rename it to `_` if that is intended
+
+warning[N301]: this constraint does not depend on any decision
+ --> unused.nec:6:6
+  |
+6 | hard 1 < 2
+  |      ^^^^^
+  |
+  = help: the solver cannot influence it; mention a `decide` name

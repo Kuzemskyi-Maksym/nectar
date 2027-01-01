@@ -1,0 +1,30 @@
+# Visit 20 Ukrainian cities in one round trip and drive as little as possible.
+problem RoundTrip
+
+set Cities = [
+  "Kyiv", "Lviv", "Odesa", "Kharkiv", "Dnipro", "Zaporizhzhia",
+  "Vinnytsia", "Poltava", "Chernihiv", "Cherkasy", "Zhytomyr", "Sumy",
+  "Rivne", "Ternopil", "Ivano-Frankivsk", "Lutsk", "Uzhhorod",
+  "Chernivtsi", "Khmelnytskyi", "Mykolaiv",
+]
+
+# Approximate position on a flat map in km: east and north of the south-west corner.
+data at: Cities -> (number, number) = {
+  "Kyiv": (622, 495), "Lviv": (148, 427), "Odesa": (638, 53),
+  "Kharkiv": (1039, 444), "Dnipro": (953, 274),
+  "Zaporizhzhia": (960, 205), "Vinnytsia": (473, 360),
+  "Poltava": (917, 400), "Chernihiv": (678, 611),
+  "Cherkasy": (735, 383), "Zhytomyr": (486, 473), "Sumy": (935, 547),
+  "Rivne": (310, 514), "Ternopil": (262, 395),
+  "Ivano-Frankivsk": (198, 325), "Lutsk": (243, 529),
+  "Uzhhorod": (21, 292), "Chernivtsi": (288, 255),
+  "Khmelnytskyi": (364, 381), "Mykolaiv": (730, 108),
+}
+
+decide tour: permutation of Cities
+
+minimize sum (a, b) in cycle(tour): distance(at[a], at[b])
+
+show tour as route(at)
+
+solve with bees(colony = 40, cycles = 2000, seed = 42)

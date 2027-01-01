@@ -1,0 +1,30 @@
+# Colour a map so that neighbours differ, with as few colours as possible.
+problem MapColoring
+
+set Regions = [
+  "Kyiv", "Chernihiv", "Sumy", "Poltava", "Cherkasy", "Vinnytsia",
+  "Zhytomyr", "Kirovohrad", "Kharkiv", "Dnipro",
+]
+set Colors = ["amber", "violet", "teal", "coral"]
+
+# Regions that share a border.
+data borders: pairs<Regions> = [
+  ("Kyiv", "Chernihiv"), ("Kyiv", "Poltava"), ("Kyiv", "Cherkasy"),
+  ("Kyiv", "Vinnytsia"), ("Kyiv", "Zhytomyr"), ("Chernihiv", "Sumy"),
+  ("Chernihiv", "Poltava"), ("Sumy", "Poltava"), ("Sumy", "Kharkiv"),
+  ("Poltava", "Cherkasy"), ("Poltava", "Kirovohrad"),
+  ("Poltava", "Kharkiv"), ("Poltava", "Dnipro"),
+  ("Cherkasy", "Vinnytsia"), ("Cherkasy", "Kirovohrad"),
+  ("Vinnytsia", "Zhytomyr"), ("Vinnytsia", "Kirovohrad"),
+  ("Kirovohrad", "Dnipro"), ("Kharkiv", "Dnipro"),
+]
+
+decide color: Regions -> Colors
+
+hard all (a, b) in borders: color[a] != color[b]
+
+minimize used(color)
+
+show color as graph(borders)
+
+solve with bees(colony = 30, cycles = 300, seed = 3)

@@ -1,0 +1,5 @@
+set Exams = ["Math", "Physics", "English"]
+set Slots = 1..4
+decide slot: Exams -> Slots
+let bonus = 1
+minimize sum e in Exams: slot[e] + penalty(slot[e] == bonus)

@@ -1,0 +1,5 @@
+set Exams = ["Math", "Physics", "English"]
+set Slots = 1..4
+decide slot: Exams -> Slots
+minimize max(slot)
+solve with bees(colny = 40, seed = 1.5)

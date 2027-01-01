@@ -1,0 +1,8 @@
+set Exams = ["Math", "Physics", "English"]
+set Slots = 1..4
+decide slot: Exams -> Slots
+set Rooms = ["A", "B"]
+decide room: Exams -> Rooms
+hard all e in Exams: room[e] == slot[e]
+hard sum e in Exams: slot[e]
+minimize sum e in Exams: slot[e] > 2

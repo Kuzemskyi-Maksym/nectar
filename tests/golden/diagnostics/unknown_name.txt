@@ -1,0 +1,15 @@
+error[N200]: unknown name `slto`
+ --> unknown_name.nec:4:6
+  |
+4 | hard slto["Math"] != 2
+  |      ^^^^ not defined
+  |
+  = help: did you mean `slot`?
+
+error[N200]: unknown function `mxa`
+ --> unknown_name.nec:5:10
+  |
+5 | minimize mxa(slot)
+  |          ^^^
+  |
+  = help: did you mean `max`?

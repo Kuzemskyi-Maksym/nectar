@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.venv/
+.work/
+.vercel
+.env*
+test-results/
+playwright-report/
+*.tsbuildinfo
+__pycache__/
+PROMPT.md

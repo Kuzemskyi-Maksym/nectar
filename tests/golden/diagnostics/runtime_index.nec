@@ -1,0 +1,4 @@
+set Exams = ["Math", "Physics", "English"]
+set Slots = 1..4
+decide slot: Exams -> Slots
+minimize sum i in Slots: penalty(slot[if i == 1 then "Math" else "English"] == 10 / (i - 2))

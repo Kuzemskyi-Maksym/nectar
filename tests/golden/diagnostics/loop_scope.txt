@@ -1,0 +1,9 @@
+error[N200]: `e` is out of scope here
+ --> loop_scope.nec:5:49
+  |
+5 | minimize sum e in Exams: slot[e] + penalty(slot[e] == bonus)
+  |                                                 ^ the loop has already ended
+5 | minimize sum e in Exams: slot[e] + penalty(slot[e] == bonus)
+  |              - the loop variable belongs to this loop
+  |
+  = help: `sum x in S: a + b` means `(sum x in S: a) + b`; put the whole body in parentheses

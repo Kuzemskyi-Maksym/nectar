@@ -1,0 +1,31 @@
+# Pack for a hike: the most useful things that still fit in 20 kg.
+problem Knapsack
+
+set Items = [
+  "tent", "stove", "water", "rope", "camera", "laptop", "jacket",
+  "food", "first aid", "book", "lamp", "blanket", "axe", "map",
+  "guitar", "binoculars",
+]
+
+data weight: Items -> number = {
+  "tent": 6, "stove": 2.5, "water": 4, "rope": 2, "camera": 1.5,
+  "laptop": 2.5, "jacket": 1.5, "food": 5, "first aid": 1, "book": 0.8,
+  "lamp": 0.6, "blanket": 3, "axe": 2.2, "map": 0.2, "guitar": 3.5,
+  "binoculars": 0.9,
+}
+data value: Items -> number = {
+  "tent": 50, "stove": 22, "water": 45, "rope": 12, "camera": 15,
+  "laptop": 8, "jacket": 24, "food": 48, "first aid": 30, "book": 6,
+  "lamp": 14, "blanket": 20, "axe": 10, "map": 16, "guitar": 9,
+  "binoculars": 7,
+}
+let capacity = 20
+
+decide take: Items -> bool
+
+hard fits: sum i in Items where take[i]: weight[i] <= capacity
+hard take["stove"] implies take["food"]
+
+maximize sum i in Items where take[i]: value[i]
+
+solve with bees(colony = 40, limit = 30, cycles = 1500, seed = 7)

@@ -1,0 +1,25 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Nectar",
+  "scopeName": "source.nectar",
+  "patterns": [
+    { "name": "comment.line.number-sign.nectar", "match": "#.*$" },
+    {
+      "name": "string.quoted.double.nectar",
+      "begin": "\"",
+      "end": "\"|$",
+      "patterns": [{ "name": "constant.character.escape.nectar", "match": "\\\\[\"\\\\]" }]
+    },
+    { "name": "constant.numeric.nectar", "match": "\\b\\d[\\d_]*(\\.\\d+)?" },
+    {
+      "match": "\\b(problem|set|data|let|decide|soft)\\s+([\\p{L}_][\\p{L}\\p{N}_]*)",
+      "captures": { "1": { "name": "keyword.declaration.nectar" }, "2": { "name": "entity.name.nectar" } }
+    },
+    { "name": "keyword.control.nectar", "match": "\\b(problem|set|data|let|decide|hard|soft|minimize|maximize|show|solve)\\b" },
+    { "name": "support.function.nectar", "match": "\\b(abs|floor|ceil|sqrt|min|max|sum|penalty|distance|size|used|all_different|position|pairs|path|cycle)(?=\\()" },
+    { "name": "constant.language.nectar", "match": "\\b(true|false)\\b" },
+    { "name": "keyword.operator.word.nectar", "match": "\\b(all|any|sum|count|min|max|in|where|if|then|else|and|or|not|implies|mod|weight|with|as|of)\\b" },
+    { "name": "storage.type.nectar", "match": "\\b(number|bool|pairs|tuples|permutation|distinct)\\b" },
+    { "name": "keyword.operator.nectar", "match": "->|\\.\\.|[=!<>]=|[-+*/<>=]" }
+  ]
+}

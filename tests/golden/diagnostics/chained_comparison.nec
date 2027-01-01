@@ -1,0 +1,4 @@
+set Exams = ["Math", "Physics", "English"]
+set Slots = 1..4
+decide slot: Exams -> Slots
+hard count e in Exams where slot[e] == 1 <= 2

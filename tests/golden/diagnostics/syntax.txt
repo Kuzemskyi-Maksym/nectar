@@ -1,0 +1,37 @@
+error[N100]: expected a statement, found `st`
+ --> syntax.nec:1:1
+  |
+1 | st Exams = ["Math"]
+  | ^^ a statement cannot start here
+  |
+  = help: did you mean `set`?
+
+error[N101]: expected a string, found `Monday`
+ --> syntax.nec:2:14
+  |
+2 | set Slots = [Monday, "Tuesday"]
+  |              ^^^^^^ set members are strings
+  |
+  = help: add quotes: "Monday"
+
+error[N102]: the values of a decision must be a named set
+ --> syntax.nec:3:23
+  |
+3 | decide slot: Exams -> 1..6
+  |                       ^
+  |
+  = help: declare the range first: `set Slots = 1..6`, then write `-> Slots`
+
+error[N003]: Nectar has no `&&`
+ --> syntax.nec:4:24
+  |
+4 | hard slot["Math"] == 1 && true
+  |                        ^^
+  |
+  = help: write `and` instead
+
+error[N105]: expected an expression, found the end of the file
+ --> syntax.nec:6:1
+  |
+6 |
+  | ^ expected an expression

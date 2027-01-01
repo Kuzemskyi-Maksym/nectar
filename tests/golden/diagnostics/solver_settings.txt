@@ -1,0 +1,13 @@
+error[N208]: `bees` has no setting `colny`
+ --> solver_settings.nec:5:17
+  |
+5 | solve with bees(colny = 40, seed = 1.5)
+  |                 ^^^^^
+  |
+  = help: did you mean `colony`?
+
+error[N208]: `seed` must be a whole number from 0 to 4294967295
+ --> solver_settings.nec:5:36
+  |
+5 | solve with bees(colny = 40, seed = 1.5)
+  |                                    ^^^

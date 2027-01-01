@@ -1,0 +1,7 @@
+error[N103]: comparisons cannot be chained
+ --> chained_comparison.nec:4:42
+  |
+4 | hard count e in Exams where slot[e] == 1 <= 2
+  |                                          ^^ second comparison
+  |
+  = help: join two comparisons with `and`, or put the inner expression in parentheses, e.g. `(count s in S where room[s] == r) <= 3`
